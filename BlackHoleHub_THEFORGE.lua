@@ -5,7 +5,7 @@
     or set SCRIPT_URL (raw link) so it reloads after island teleports.
 ]]
 
-local SCRIPT_URL = "https://raw.githubusercontent.com/ArtCommunityExploitRB/BlackHoleHub_THEFORGE/refs/heads/main/BlackHoleHub_THEFORGE.lua"
+local SCRIPT_URL = "" -- "https://raw.githubusercontent.com/USER/REPO/main/BlackHoleHub_THEFORGE.lua"
 local FOLDER     = "BlackHoleHub_THEFORGE"
 local LOCAL_FILE = FOLDER .. "/BlackHoleHub_THEFORGE.lua"
 
