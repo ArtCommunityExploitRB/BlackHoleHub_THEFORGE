@@ -1,5 +1,5 @@
 --[[
-    BlackHoleHub_THEFORGE v5  |  Rayfield
+    BlackHoleHub_THEFORGE v6  |  Rayfield
     Tabs: Auto Farm | Auto Forge | Auto Sell | Player
     Auto Execute: put this file into your executor's autoexecute folder,
     or set SCRIPT_URL (raw link) so it reloads after island teleports.
@@ -34,12 +34,12 @@ local TpSvc    = game:GetService("TeleportService")
 local Lighting = game:GetService("Lighting")
 local LP       = Players.LocalPlayer
 
---// ===== lists (from world dumps + other hub config) =====
+--// ===== lists =====
 local MOBS = {"Abyss Juggernaut","Abyss Mage","Abyssal Watcher","Asura's Incarnate","AsuraArms","Axe Skeleton","Blazing Slime","Blight Pyromancer","Bomber","Brute Oni","Brute Zombie","Chuthlu","Common Orc","Crystal Centipede","Crystal Golem","Crystal Spider","Deathaxe Skeleton","Delver Zombie","Demonic Queen Spider","Demonic Spider","Diamond Spider","Elite Deathaxe Skeleton","Elite Orc","Elite Rogue Skeleton","EliteZombie","Frostburn Oni","Galaxite Behemoth","Goblin King","Golem","Hellbringer","Hellflame Oni","MinerZombie","Mini Demonic Spider","Monk Panda","Mountain Ape","OldHellbringer","Pale Oni","Prismarine Spider","Reaper","Samurai Ape","Savage Ape","Skeleton King","Skeleton Pirate","Skeleton Rogue","Slime","Spirit Golem","Spirit Mountain Ape","Spirit Savage Ape","Treasure Goblin","Warlord Oni","Yeti","Zombie","Zombie3"}
 local ORES = {"Aether Lotus","Aetherit","Aite","Amethyst","Ancienite","Anti Matter","Aqujade","Arcane Crystal","Aurelia-no-Ki","Azuryxite","Bamboo","Bananite","Bismuth","Bizzarite","Blue Crystal","Blue Gem Quill","Boneite","Candy Ore","Cardboardite","Ceyite","Cobalt","Coinite","Copper","Crimson Crystal","Crimsonite","Cryptex","Cuprite","Cyanite Jade","Dark Boneite","Darkryte","Demonite","Diamond","Dorabell","Duquack","Duranite","Earthite","Echotite","Emerald","Etherealite","Evil Eye","Eye Ore","Fichillium","Fichilliumorite","Fierce Jade","Fireite","Frogite","Frost Core","Frost Fossil","Frost Star","Fruite","Galaxite","Galestor","Gargantuan","Gold","Golem Heart","Graphite","Grass","Green Crystal","Gulabite","Heart Of The Island","Heat Steel","Heavenite","Heavenly Orb","Iceite","Iron","Jade","Kitsunite","Kokorite","Kyomutite","Kyubite","Lapis Lazuli","Larimar","Lgarite","Lightite","Lucky Cat","Magenta Crystal","Magit","Magmaite","Malachite","Marblite","Matter","Melonite","Meteorite","Mistvein","Moltenfrost","Moon Stone","Mosasaursit","Mushroomite","Mythril","Neurotite","North Star","Obsidian","Oni Mask","Onite","Onyx","Orange Crystal","Platinum","Poopite","Prismatic Heart","Pumice","Pumpkinite","Quartz","Rainbow Crystal","Rivalite","Rock Seed","Roosite","Root Spire","Royal Boneite","Ruby","Ryuseki","Sakuranite","Sakurite","Sanctis","Sand Stone","Sapphire","Scheelite","Sealed Curse","Seedheart","Sentira","Shikanite","Silver","Singularity","Slimite","Snowite","Star Dust","Starite","Stolen Heart","Stone","Sulfur","Sun Stone","Supermassive Black Hole","Suryafal","Takenokoishi","Takiseki","Tetrinite","Tide Carve","Tiger's Eye","Tin","Titanium","Topaz","Tungsten","Uranium","Vanegos","Velchire","Verdantite","Viridite","Voidfractal","Voidstar","Volcanic Rock","Vooite","Water Stone","Wolfarite","Wraith","Yang","Yeti Heart","Yin","Yin-Yang","Zenstone","Zephyte"}
 local ROCKS = {"Bamboo Boulder","Bamboo Pebble","Bamboo Rock","Basalt","Basalt Core","Basalt Rock","Basalt Vein","Blossom Boulder","Boulder","Corruption Crystal","Crimson Crystal","Cursed Altar","Cyan Crystal","Earth Crystal","Floating Crystal","Glowy Rock","Hana Pebble","Heart Of The Island","Iceberg","Icy Boulder","Icy Pebble","Icy Rock","Large Ice Crystal","Large Red Crystal","Lava Rock","Light Crystal","Lucky Block","Medium Ice Crystal","Medium Red Crystal","Pebble","Pumpkin Rock","Rock","Sakura Crystal","Small Ice Crystal","Small Red Crystal","Soul Boulder","Spirit Rock","Thunder Core","Violet Crystal","Volcanic Rock"}
 
-local EXTRA_ITEMS = { "Aetherit","Boneite","Cobalt","Aite","Bananite","Cuprite","Diamond","Frogite","Gold","Graphite","Green Crystal","Iron","Obsidian","Platinum","Poopite","Quartz","Rivalite","Ruby","Slimite","Silver","Sapphire","Sand Stone","Mushroomite","Amethyst","Dark Boneite","Emerald","Volcanic Rock","Sulfur","Titanium","Tungsten","Scheelite","Mistvein","Malachite","Lgarite","Galaxite","Gargantuan","Heavenite","Iceite","Voidstar","Aether Lotus","Fierce Jade","Meteorite" }
+local EXTRA_ITEMS = { "Aetherit","Boneite","Cobalt","Aite","Bananite","Cuprite","Diamond","Frogite","Gold","Graphite","Green Crystal","Iron","Obsidian","Platinum","Poopite","Quartz","Rivalite","Ruby","Slimite","Silver","Sapphire","Sand Stone","Mushroomite","Amethyst","Dark Boneite","Emerald","Volcanic Rock","Sulfur","Titanium","Tungsten","Scheelite","Mistvein","Malachite","Lgarite","Galaxite","Gargantuan","Heavenite","Iceite","Voidstar","Aether Lotus","Fierce Jade","Meteorite","Fichillium","Onyx","Bamboo","Star Dust","Sun Stone","Darkryte","Marblite","Azuryxite","Roosite","Rainbow Crystal","Lucky Cat","Root Spire","Heavenly Orb","Suryafal","Prismatic Heart","Uranium","Starite","Water Stone","Epic Essence","Superior Essence","Frost Speck" }
 local EXTRA_ROCKS = { "Blossom Boulder","Soul Boulder","Small Red Crystal","Spirit Rock","Violet Crystal","Icy Rock","Corruption Crystal","Volcanic Rock","Icy Pebble","Light Crystal","Crimson Crystal","Boulder","Medium Red Crystal","Iceberg","Medium Ice Crystal","Rock","Basalt Rock","Large Red Crystal","Floating Crystal","Large Ice Crystal","Sakura Crystal","Heart Of The Island","Pumpkin Rock","Thunder Core","Icy Boulder","Bamboo Pebble","Earth Crystal","Basalt Core","Cyan Crystal","Hana Pebble","Bamboo Rock","Glowy Rock","Small Ice Crystal","Lava Rock","Basalt Vein","Bamboo Boulder","Basalt","Pebble","Cursed Altar","Lucky Block" }
 local function union(...)
     local seen, r = {}, {}
@@ -48,13 +48,7 @@ local function union(...)
 end
 local ROCK_LIST = union(ROCKS, EXTRA_ROCKS)
 local ITEM_LIST = union(ORES, EXTRA_ITEMS)
-
-local PLACES = {
-    [76558904092080]  = "Island 1",
-    [129009554587176] = "Island 2",
-    [131884594917121] = "Island 3",
-    [74414241680540]  = "Island 4",
-}
+local PLACES = { [76558904092080] = "Island 1", [129009554587176] = "Island 2", [131884594917121] = "Island 3", [74414241680540] = "Island 4" }
 
 --// ===== utils =====
 local function connect(sig, fn) local c = sig:Connect(fn); table.insert(Conns, c); return c end
@@ -65,6 +59,7 @@ local function baseName(n) return (n:gsub("%d+$", "")) end
 local function normset(set) local r = {} for k in pairs(set) do r[norm(k)] = true end return r end
 local function clip(s) if setclipboard then pcall(setclipboard, s) end end
 local function playerGui() return LP:FindFirstChild("PlayerGui") end
+local function r0(n) return math.floor(n + 0.5) end
 
 local Knit
 local function knit(service, kind, name)
@@ -80,10 +75,18 @@ task.spawn(function() StartBlock = knit("ToolService", "RF", "StartBlock") end)
 task.spawn(function() StopBlock = knit("ToolService", "RF", "StopBlock") end)
 
 local function swing(kind) -- "Pickaxe" | "Weapon"
-    if ToolActivated then pcall(function() ToolActivated:InvokeServer(kind) end) end
+    if ToolActivated then
+        pcall(function() ToolActivated:InvokeServer(kind) end)
+    else
+        local cam = workspace.CurrentCamera
+        if cam then
+            local v = cam.ViewportSize
+            VIM:SendMouseButtonEvent(v.X / 2, v.Y / 2, 0, true, game, 0); task.wait(0.02)
+            VIM:SendMouseButtonEvent(v.X / 2, v.Y / 2, 0, false, game, 0)
+        end
+    end
 end
 
--- tools are real Tools: "Pickaxe" and "Weapon" (hotbar 1 / 2 as fallback)
 local KEYS = { Pickaxe = Enum.KeyCode.One, Weapon = Enum.KeyCode.Two }
 local function equip(kind)
     local c, h = LP.Character, hum()
@@ -107,8 +110,58 @@ local S = {
     speedOn = false, speed = 30, infJump = false, noclip = false,
     antiAfk = true, autoExec = false,
 }
-local busy, raidAnchor = false, nil
-local skip = {} -- rock -> skip until
+local busy = false
+local skipRock, skipMob = {}, {}
+local curStance = 0
+
+--// ===== GUI helpers (resolution independent) =====
+local function visible(g)
+    local o = g
+    while o and not o:IsA("LayerCollector") do
+        if o:IsA("GuiObject") and not o.Visible then return false end
+        o = o.Parent
+    end
+    return o == nil or o.Enabled ~= false
+end
+local function onScreen(g)
+    local cam = workspace.CurrentCamera; if not cam then return false end
+    local v, s, p = cam.ViewportSize, g.AbsoluteSize, g.AbsolutePosition
+    return s.X > 1 and s.Y > 1 and p.X < v.X and p.Y < v.Y and p.X + s.X > 0 and p.Y + s.Y > 0
+end
+local function ready(g) return g ~= nil and g.Parent ~= nil and visible(g) and onScreen(g) end
+-- AbsolutePosition never includes the top bar inset, but VirtualInputManager does -> ALWAYS add the inset
+local function centerOf(g)
+    return g.AbsolutePosition + g.AbsoluteSize / 2 + GuiSvc:GetGuiInset()
+end
+local function click(pos)
+    VIM:SendMouseMoveEvent(pos.X, pos.Y, game)
+    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, true, game, 0)
+    task.wait(0.03)
+    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, false, game, 0)
+end
+local function clickFast(pos) -- no yielding: used for time-critical clicks
+    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, true, game, 0)
+    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, false, game, 0)
+end
+local function textOf(b)
+    local t = { norm(b:IsA("TextButton") and b.Text or "") }
+    for _, d in ipairs(b:GetDescendants()) do if d:IsA("TextLabel") then t[#t+1] = norm(d.Text) end end
+    return t
+end
+-- click a button whose own text or inner label contains one of the words
+local function clickByText(root, words, avoidAncestor)
+    if not root then return false end
+    for _, d in ipairs(root:GetDescendants()) do
+        if d:IsA("GuiButton") and ready(d) and not (avoidAncestor and d:FindFirstAncestor(avoidAncestor)) then
+            for _, t in ipairs(textOf(d)) do
+                for _, w in ipairs(words) do
+                    if t ~= "" and t:find(w, 1, true) then click(centerOf(d)) return true end
+                end
+            end
+        end
+    end
+    return false
+end
 
 --// ===== targets =====
 local function isMob(m)
@@ -123,14 +176,14 @@ local function mobSelected(m)
     for name in pairs(S.mobs) do if norm(name) == b then return true end end
     return false
 end
-local function getMobs(onlySelected, maxDist, origin)
+local function getMobs(onlySelected, maxDist)
     local out, root, living = {}, hrp(), workspace:FindFirstChild("Living")
     if not root or not living then return out end
+    local now = os.clock()
     for _, m in ipairs(living:GetChildren()) do
-        if isMob(m) and (not onlySelected or mobSelected(m)) then
-            local p = m.HumanoidRootPart.Position
-            local d = (p - root.Position).Magnitude
-            if not maxDist or (p - (origin or root.Position)).Magnitude <= maxDist then out[#out+1] = { m = m, d = d } end
+        if isMob(m) and not (skipMob[m] and skipMob[m] > now) and (not onlySelected or mobSelected(m)) then
+            local d = (m.HumanoidRootPart.Position - root.Position).Magnitude
+            if not maxDist or d <= maxDist then out[#out+1] = { m = m, d = d } end
         end
     end
     table.sort(out, function(a, b) return a.d < b.d end)
@@ -166,18 +219,22 @@ local function getRocks()
 end
 local function pickRock()
     local root = hrp(); if not root then return end
-    local now, best, bd = os.clock(), nil, nil
-    for _, r in ipairs(getRocks()) do
-        local hb = r.Parent and r:FindFirstChild("Hitbox")
-        if hb and not (skip[r] and skip[r] > now) then
-            local d = (hb.Position - root.Position).Magnitude
-            if not bd or d < bd then best, bd = r, d end
+    for attempt = 1, 2 do
+        local now, best, bd = os.clock(), nil, nil
+        for _, r in ipairs(getRocks()) do
+            local hb = r.Parent and r:FindFirstChild("Hitbox")
+            if hb and not (skipRock[r] and skipRock[r] > now) then
+                local d = (hb.Position - root.Position).Magnitude
+                if not bd or d < bd then best, bd = r, d end
+            end
         end
+        if best then return best end
+        if #getRocks() == 0 then return nil end
+        skipRock = {} -- everything was skipped: forgive and retry
     end
-    return best
 end
 
---// ===== movement: smooth fly -> instant snap when close -> anchor =====
+--// ===== movement =====
 local anchored, laying = false, false
 local function release()
     local root, h = hrp(), hum()
@@ -186,28 +243,36 @@ local function release()
     anchored, laying = false, false
 end
 table.insert(Cleanup, release)
-connect(LP.CharacterAdded, function() anchored, laying = false, false end)
+connect(LP.CharacterAdded, function() anchored, laying, curStance = false, false, 0 end)
 
-local function poseCF(pos, look)
-    local flat = Vector3.new(look.X, pos.Y, look.Z)
-    local c = ((flat - pos).Magnitude > 0.1) and CFrame.lookAt(pos, flat) or CFrame.new(pos)
-    if S.posMode == "Lay" then c = c * CFrame.Angles(math.rad(90), 0, 0) end
-    return c
-end
--- where to stand relative to a target
-local function standPos(tpos, tcf)
+local FALLBACK = { Vector3.new(0, -5, 0), Vector3.new(0, 5, 0), Vector3.new(4, 0, 0), Vector3.new(-4, 0, 0), Vector3.new(0, 0, 4), Vector3.new(0, -2, 0) }
+local function standPos(tpos, tcf, stance)
+    if stance > 0 then return tpos + FALLBACK[(stance - 1) % #FALLBACK + 1] end
     if S.posMode == "Behind" then
         local look = tcf and tcf.LookVector or Vector3.new(0, 0, 1)
         return tpos - look * math.abs(S.dist)
     end
     return tpos + Vector3.new(0, S.dist, 0) -- negative = below, positive = above
 end
+local function layNow() return S.posMode == "Lay" and curStance == 0 end
+-- face the target in 3D when lying (so the tool actually points at it), flat when upright
+local function poseCF(pos, aim)
+    local dir = aim - pos
+    if dir.Magnitude < 0.1 then return CFrame.new(pos) end
+    if layNow() then
+        local up = (math.abs(dir.Unit.Y) > 0.97) and Vector3.new(0, 0, 1) or Vector3.new(0, 1, 0)
+        return CFrame.lookAt(pos, aim, up)
+    end
+    local flat = Vector3.new(aim.X, pos.Y, aim.Z)
+    if (flat - pos).Magnitude > 0.1 then return CFrame.lookAt(pos, flat) end
+    return CFrame.new(pos)
+end
 
-local function flyTo(getPos, getLook, valid)
+local function flyTo(getPos, getAim, valid)
     local root = hrp(); if not root then return false end
     if anchored then root.Anchored = false; anchored = false end
     local h = hum()
-    if h then h.PlatformStand = (S.posMode == "Lay"); laying = (S.posMode == "Lay") end
+    if h then h.PlatformStand = layNow(); laying = layNow() end
     local frame = 0
     while Alive and valid() do
         root = hrp(); if not root then return false end
@@ -216,12 +281,12 @@ local function flyTo(getPos, getLook, valid)
         local delta = pos - root.Position
         local dist = delta.Magnitude
         if dist <= 1.5 or (S.instantTP > 0 and dist <= S.instantTP) then
-            root.CFrame = poseCF(pos, getLook())
+            root.CFrame = poseCF(pos, getAim())
             root.AssemblyLinearVelocity = Vector3.zero
             root.Anchored = true; anchored = true
             return true
         end
-        root.CFrame = poseCF(root.Position + delta.Unit * math.min(dist, S.flySpeed * dt), getLook())
+        root.CFrame = poseCF(root.Position + delta.Unit * math.min(dist, S.flySpeed * dt), getAim())
         root.AssemblyLinearVelocity = Vector3.zero
         frame = frame + 1
         if frame % 8 == 0 and LP.Character then
@@ -234,7 +299,7 @@ end
 local function lowHP()
     local h = hum(); return h ~= nil and h.Health > 0 and h.Health < h.MaxHealth * 0.3
 end
-local function retreat() -- escape up and wait for health
+local function retreat()
     local root, h = hrp(), hum()
     if not root or not h then return end
     root.Anchored = false
@@ -245,85 +310,113 @@ local function retreat() -- escape up and wait for health
     while Alive and h.Health > 0 and h.Health < h.MaxHealth * 0.8 and os.clock() - t0 < 25 do task.wait(0.5) end
 end
 
---// ===== farming =====
-local function mineRock(rock)
-    local hb = rock:FindFirstChild("Hitbox"); if not hb then return end
-    equip("Pickaxe")
-    local function valid() return S.farmOre and not S.raid and rock.Parent and hb.Parent and not (S.farmMob and #getMobs(true, 60) > 0) end
-    if not flyTo(function() return standPos(hb.Position, hb.CFrame) end, function() return hb.Position end, valid) then return end
+--// ===== attack engine: fly -> stand -> swing; auto-changes stance if no damage is dealt =====
+-- tgt: pos(), cf(), valid(), hp(), maxTime, giveUp(), tick()
+local function engage(kind, tgt)
+    equip(kind)
+    curStance = 0
+    local delay = 0.2
+    local function want() return standPos(tgt.pos(), tgt.cf(), curStance) end
+    local function arrive() return flyTo(want, tgt.pos, tgt.valid) end
+    if not arrive() then return end
     local t0 = os.clock()
-    local lastHP, lastChange, lastCheck = rockHP(rock), t0, t0
-    while Alive and valid() do
+    local lastHP, lastChange, lastCheck = tgt.hp(), t0, t0
+    while Alive and tgt.valid() and os.clock() - t0 < tgt.maxTime do
         if lowHP() then retreat() break end
-        swing("Pickaxe")
-        task.wait(0.12)
-        local now = os.clock()
-        if now - lastCheck > 2 then
-            lastCheck = now
-            local hp = rockHP(rock)
-            if hp and (not lastHP or hp < lastHP) then lastChange = now end
-            if hp then lastHP = hp end
-            if (lastHP and now - lastChange > 8) or now - t0 > 40 then skip[rock] = now + 60 break end
+        local root = hrp(); if not root then break end
+        local w = want()
+        if not anchored or (root.Position - w).Magnitude > 6 then
+            if not arrive() then break end
+        else
+            root.CFrame = poseCF(w, tgt.pos())
         end
-    end
-end
-
-local function gather(target, list) -- pull nearby mobs into one pile (only mobs we network-own)
-    if not isnetworkowner then return end
-    local tp = target.HumanoidRootPart.Position
-    for _, e in ipairs(list) do
-        local mr = e.m:FindFirstChild("HumanoidRootPart")
-        if mr and e.m ~= target then
-            local ok, own = pcall(isnetworkowner, mr)
-            if ok and own then
-                mr.CFrame = CFrame.new(tp + Vector3.new(math.random(-3, 3), 0, math.random(-3, 3)))
-                mr.AssemblyLinearVelocity = Vector3.zero
+        if tgt.tick then tgt.tick() end
+        swing(kind)
+        task.wait(delay)
+        local now = os.clock()
+        if now - lastCheck > 1.5 then
+            lastCheck = now
+            local hp = tgt.hp()
+            if hp then
+                if lastHP and hp < lastHP then lastChange = now end
+                lastHP = hp
+                if now - lastChange > 4 then -- not taking damage: change stance and slow down
+                    curStance = curStance + 1
+                    delay = math.min(delay + 0.05, 0.45)
+                    lastChange = now
+                    local h = hum(); if h then h.PlatformStand = layNow(); laying = layNow() end
+                    if curStance > #FALLBACK then tgt.giveUp() break end
+                end
             end
         end
     end
+    if Alive and tgt.valid() and os.clock() - t0 >= tgt.maxTime then tgt.giveUp() end
+    curStance = 0
 end
 
-local function fightMob(mob, raid)
-    local h = mob:FindFirstChildOfClass("Humanoid"); if not h then return end
-    equip("Weapon")
+local function rockTarget(rock)
+    local hb = rock:FindFirstChild("Hitbox")
+    return {
+        pos = function() return hb.Position end,
+        cf = function() return hb.CFrame end,
+        valid = function() return S.farmOre and not S.raid and rock.Parent ~= nil and hb.Parent ~= nil and not (S.farmMob and #getMobs(true, 60) > 0) end,
+        hp = function() return rockHP(rock) end,
+        maxTime = 60,
+        giveUp = function() skipRock[rock] = os.clock() + 30 end,
+    }
+end
+local function mobTarget(mob)
+    local h = mob:FindFirstChildOfClass("Humanoid")
+    local last = Vector3.zero
     local function mr() return mob:FindFirstChild("HumanoidRootPart") end
-    local function mpos() local r = mr(); return r and r.Position or (hrp() and hrp().Position or Vector3.zero) end
-    local function mcf() local r = mr(); return r and r.CFrame or CFrame.new() end
-    local function valid() return (raid and S.raid or (not raid and S.farmMob and not S.raid)) and mob.Parent and h.Health > 0 end
-    local t0 = os.clock()
-    while Alive and valid() and os.clock() - t0 < 25 do
-        if lowHP() then retreat() break end
-        local root = hrp(); if not root then break end
-        local want = standPos(mpos(), mcf())
-        if not anchored or (root.Position - want).Magnitude > 6 then
-            if not flyTo(function() return standPos(mpos(), mcf()) end, mpos, valid) then break end
-        else
-            root.CFrame = poseCF(want, mpos())
+    local function gather()
+        if not S.raid or not isnetworkowner then return end
+        local r0p = mr(); if not r0p then return end
+        for _, e in ipairs(getMobs(false, 80)) do
+            local o = e.m:FindFirstChild("HumanoidRootPart")
+            if o and e.m ~= mob then
+                local ok, own = pcall(isnetworkowner, o)
+                if ok and own then
+                    o.CFrame = CFrame.new(r0p.Position + Vector3.new(math.random(-3, 3), 0, math.random(-3, 3)))
+                    o.AssemblyLinearVelocity = Vector3.zero
+                end
+            end
         end
-        if raid then gather(mob, getMobs(false, 80, raidAnchor)) end
-        swing("Weapon")
-        task.wait(0.12)
     end
+    return {
+        pos = function() local r = mr(); if r then last = r.Position end return last end,
+        cf = function() local r = mr(); return r and r.CFrame or CFrame.new(last) end,
+        valid = function() return (S.raid or S.farmMob) and mob.Parent ~= nil and h.Health > 0 end,
+        hp = function() return h.Health end,
+        maxTime = 40,
+        giveUp = function() skipMob[mob] = os.clock() + 20 end,
+        tick = gather,
+    }
 end
 
 task.spawn(function()
     while Alive do
-        task.wait(0.2)
+        task.wait(0.15)
         if (S.farmOre or S.farmMob or S.raid) and hrp() then
             if not busy then
                 busy = true
                 local ok, err = pcall(function()
+                    local mob
                     if S.raid then
-                        local mobs = getMobs(false, 80, raidAnchor)
-                        if #mobs > 0 then fightMob(mobs[1].m, true) else task.wait(0.5) end
-                        return
+                        local m = getMobs(false, 250); mob = m[1] and m[1].m
+                        if not mob then task.wait(0.5) return end
+                    elseif S.farmMob then
+                        local m = getMobs(true); mob = m[1] and m[1].m
                     end
-                    local mobs = S.farmMob and getMobs(true) or {}
-                    if #mobs > 0 then fightMob(mobs[1].m, false) return end
-                    local rock = S.farmOre and pickRock() or nil
-                    if rock then mineRock(rock) else task.wait(0.5) end
+                    if mob then engage("Weapon", mobTarget(mob)) return end
+                    if S.farmOre and not S.raid then
+                        local rock = pickRock()
+                        if rock then engage("Pickaxe", rockTarget(rock)) else task.wait(0.5) end
+                    else
+                        task.wait(0.5)
+                    end
                 end)
-                if not ok then warn("[BHH] farm:", err) end
+                if not ok then warn("[BHH] farm:", err) task.wait(0.3) end
                 busy = false
             end
         elseif (anchored or laying) and not busy then
@@ -332,7 +425,7 @@ task.spawn(function()
     end
 end)
 
---// ===== Auto Parry (reads mob attack animations, then blocks briefly) =====
+--// ===== Auto Parry =====
 local lastTrack = setmetatable({}, { __mode = "k" })
 local blocking = false
 local function parry()
@@ -368,59 +461,37 @@ task.spawn(function()
     end
 end)
 
---// ===== GUI helpers =====
-local function visible(g)
-    local o = g
-    while o and not o:IsA("LayerCollector") do
-        if o:IsA("GuiObject") and not o.Visible then return false end
-        o = o.Parent
+--// ===== dump helpers =====
+local frames = {}
+local function lineOf(d, root)
+    local rel = d:GetFullName():sub(#root:GetFullName() + 2)
+    local s = ("%s [%s] %d,%d %dx%d"):format(rel, d.ClassName, r0(d.AbsolutePosition.X), r0(d.AbsolutePosition.Y), r0(d.AbsoluteSize.X), r0(d.AbsoluteSize.Y))
+    if d:IsA("TextLabel") or d:IsA("TextButton") then s = s .. " text=" .. ("%q"):format(d.Text:sub(1, 60)) end
+    local at = d:GetAttributes()
+    if next(at) then
+        local p = {}
+        for k, v in pairs(at) do p[#p+1] = k .. "=" .. tostring(v) end
+        s = s .. " attrs{" .. table.concat(p, ",") .. "}"
     end
-    return o == nil or o.Enabled ~= false
+    return s
 end
-local function onScreen(g)
-    local cam = workspace.CurrentCamera; if not cam then return false end
-    local v, s, p = cam.ViewportSize, g.AbsoluteSize, g.AbsolutePosition
-    return s.X > 1 and s.Y > 1 and p.X < v.X and p.Y < v.Y and p.X + s.X > 0 and p.Y + s.Y > 0
-end
-local function ready(g) return g ~= nil and visible(g) and onScreen(g) end
-local function centerOf(g)
-    local sg = g:FindFirstAncestorWhichIsA("ScreenGui")
-    local inset = (sg and sg.IgnoreGuiInset) and Vector2.zero or GuiSvc:GetGuiInset()
-    return g.AbsolutePosition + g.AbsoluteSize / 2 + inset
-end
-local function click(pos)
-    VIM:SendMouseMoveEvent(pos.X, pos.Y, game)
-    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, true, game, 0)
-    task.wait(0.03)
-    VIM:SendMouseButtonEvent(pos.X, pos.Y, 0, false, game, 0)
-end
-local function clickText(root, words, avoidName)
-    if not root then return false end
+local seenTree = {}
+local function logTreeOnce(label, root)
+    if seenTree[label] then return end
+    seenTree[label] = true
+    local out, n = { "TREE " .. label }, 0
     for _, d in ipairs(root:GetDescendants()) do
-        if d:IsA("TextButton") and ready(d) and not (avoidName and d:FindFirstAncestor(avoidName)) then
-            local t = norm(d.Text)
-            for _, w in ipairs(words) do
-                if t ~= "" and t:find(w, 1, true) then click(centerOf(d)) return true end
-            end
+        if d:IsA("GuiObject") and d.Visible and onScreen(d) then
+            n = n + 1
+            if n > 90 then break end
+            out[#out+1] = "  " .. lineOf(d, root)
         end
     end
-    return false
+    frames[#frames+1] = table.concat(out, "\n")
 end
-local function labelsOf(tile)
-    local t = { norm(tile.Name) }
-    for _, d in ipairs(tile:GetDescendants()) do
-        if d:IsA("TextLabel") then t[#t+1] = norm(d.Text) end
-    end
-    for _, v in pairs(tile:GetAttributes()) do if type(v) == "string" then t[#t+1] = norm(v) end end
-    return t
-end
-local function tileMatches(tile, wantSet)
-    for _, s in ipairs(labelsOf(tile)) do
-        if wantSet[s] then return true end
-        local nm = s:gsub("^x%d+", ""):gsub("x%d+$", "")
-        if wantSet[nm] then return true end
-    end
-    return false
+local function pushFrame(line)
+    frames[#frames+1] = line
+    if #frames > 1500 then table.remove(frames, 1) end
 end
 
 --// ===== Auto Forge =====
@@ -440,29 +511,136 @@ local function setHold(pos, state)
 end
 table.insert(Cleanup, function() setHold(Vector2.zero, false) end)
 
--- adaptive controller: learns by itself which way the marker moves while the mouse is held
+-- adaptive controller: learns by itself how the (area - marker) error reacts while the mouse is held
 local Ctl = {}
 local function control(key, bar, marker, area, pressPos)
-    local st = Ctl[key]; if not st then st = { hold = false, since = 0 }; Ctl[key] = st end
+    local st = Ctl[key]; if not st then st = { hold = false, since = os.clock() - 2 }; Ctl[key] = st end
     local horiz = bar.AbsoluteSize.X >= bar.AbsoluteSize.Y
     local mc, ac = marker.AbsolutePosition + marker.AbsoluteSize / 2, area.AbsolutePosition + area.AbsoluteSize / 2
-    local m, a = horiz and mc.X or mc.Y, horiz and ac.X or ac.Y
+    local e = horiz and (ac.X - mc.X) or (ac.Y - mc.Y)
     local len = horiz and bar.AbsoluteSize.X or bar.AbsoluteSize.Y
     local now = os.clock()
-    local vel = (st.last and now > st.lastT) and (m - st.last) / (now - st.lastT) or 0
-    st.last, st.lastT = m, now
-    if st.hold and now - st.since > 0.12 and math.abs(vel) > len * 0.03 then st.dir = vel > 0 and 1 or -1 end
+    local de = (st.e and now > st.t) and (e - st.e) / (now - st.t) or 0
+    st.e, st.t = e, now
+    local thr = math.max(len, 50) * 0.03
+    if st.hold and now - st.since > 0.12 and math.abs(de) > thr then st.dirE = de > 0 and 1 or -1 end
+    if not st.hold and not st.dirE and now - st.since > 0.3 and math.abs(de) > thr then st.dirE = de > 0 and -1 or 1 end
     local want
-    if not st.dir then want = true
+    if not st.dirE then
+        want = (now - st.since > 1.2) and (not st.hold) or (st.hold and now - st.since <= 1.2) -- probe: hold 1.2s, release, repeat
     else
-        local predicted = (a - m) - vel * 0.12
-        want = (st.dir == 1) and predicted > 0 or predicted < 0
+        local ep = e + de * 0.12
+        if ep > 0 then want = (st.dirE == -1) else want = (st.dirE == 1) end
     end
     if want ~= st.hold then st.hold = want; st.since = now end
     setHold(pressPos, want)
     return want
 end
 
+local mcache, pcache = {}, {}
+local function cached(cache, root, name)
+    local o = cache[name]
+    if o and o.Parent then return o end
+    o = root:FindFirstChild(name, true); cache[name] = o
+    return o
+end
+
+-- Perfect Hammer: circle grows 0 -> 1.10, waits, then shrinks fast. Click right when it starts shrinking through ~1.0
+local hs = setmetatable({}, { __mode = "k" })
+local hammerList, hammerScanT = {}, 0
+local function hammerStep(hm)
+    local now = os.clock()
+    if now - hammerScanT > 0.1 then
+        hammerScanT = now; hammerList = {}
+        for _, b in ipairs(hm:GetDescendants()) do
+            if b:IsA("TextButton") and b.Visible then
+                for _, c in ipairs(b:GetChildren()) do
+                    if c:IsA("ImageLabel") or c:IsA("Frame") then hammerList[#hammerList+1] = { b = b, i = c } break end
+                end
+            end
+        end
+    end
+    for _, e in ipairs(hammerList) do
+        local b = e.b
+        if b.Parent and b.AbsoluteSize.X > 1 then
+            local st = hs[b]; if not st then st = { peak = 0 }; hs[b] = st end
+            if not st.fired then
+                local r = e.i.AbsoluteSize.X / b.AbsoluteSize.X
+                local rate = st.t and (r - st.r) / math.max(now - st.t, 0.001) or 0
+                st.r, st.t = r, now
+                if r > st.peak then st.peak = r end
+                if st.peak >= 1.05 and rate < 0 and r < st.peak - 0.01 and (r + rate * 0.05) <= 1.04 then
+                    st.fired = true
+                    clickFast(centerOf(b))
+                    pushFrame(("[%.2f] HAMMER CLICK r=%.2f rate=%.2f"):format(now % 1000, r, rate))
+                end
+            end
+        end
+    end
+end
+
+local meltSince, finishCool, lastLog = nil, 0, 0
+local function forgeStep()
+    if not (S.fMelt or S.fPour or S.fHammer) then
+        if held then setHold(Vector2.zero, false) end
+        return
+    end
+    local gui = forgeGui(); if not gui then return end
+    local mg, pg, hm = gui:FindFirstChild("MeltMinigame"), gui:FindFirstChild("PourMinigame"), gui:FindFirstChild("HammerMinigame")
+    local hold = false
+    if held and os.clock() - holdStart > 20 then setHold(Vector2.zero, false); holdBlock = os.clock() + 3 end
+    local rm, rp, rh = ready(mg), ready(pg), ready(hm)
+    if not rm then mcache = {}; meltSince = nil; Ctl.melt = nil; seenTree.melt = nil end
+    if not rp then pcache = {}; Ctl.pour = nil; seenTree.pour = nil end
+    if not rh then seenTree.hammer = nil end
+
+    if S.fMelt and rm then
+        logTreeOnce("melt", mg)
+        meltSince = meltSince or os.clock()
+        local arrow, area, top = cached(mcache, mg, "Arrow"), cached(mcache, mg, "Area"), cached(mcache, mg, "Top")
+        local bar = cached(mcache, mg, "Bar") or (arrow and arrow.Parent)
+        if arrow and area and bar and top and os.clock() >= holdBlock then
+            hold = control("melt", bar, arrow, area, centerOf(top))
+        end
+        local fin = mg:FindFirstChild("Finish", true)
+        if os.clock() - meltSince > 10 and os.clock() - finishCool > 3 and ready(fin) then
+            finishCool = os.clock(); setHold(Vector2.zero, false); hold = false; click(centerOf(fin))
+        end
+    elseif S.fPour and rp then
+        logTreeOnce("pour", pg)
+        local area = cached(pcache, pg, "Area")
+        local marker = cached(pcache, pg, "Line") or cached(pcache, pg, "Arrow")
+        if area and marker and os.clock() >= holdBlock then
+            hold = control("pour", area.Parent or pg, marker, area, centerOf(pg))
+        end
+    end
+    if S.fHammer and rh then
+        logTreeOnce("hammer", hm)
+        hammerStep(hm)
+    end
+    if not hold and held then setHold(Vector2.zero, false) end
+
+    -- compact state log for the dump (10 Hz)
+    local now = os.clock()
+    if (rm or rp or rh) and now - lastLog > 0.1 then
+        lastLog = now
+        local line = { ("[%.2f] held=%s"):format(now % 1000, tostring(held)) }
+        if rm then
+            local a, ar = mcache.Area, mcache.Arrow
+            if a and ar then line[#line+1] = ("MELT arrow=%d,%d area=%d,%d/%dx%d"):format(r0(ar.AbsolutePosition.X), r0(ar.AbsolutePosition.Y), r0(a.AbsolutePosition.X), r0(a.AbsolutePosition.Y), r0(a.AbsoluteSize.X), r0(a.AbsoluteSize.Y)) end
+        end
+        if rp then
+            for _, nm in ipairs({ "Line", "Arrow", "Area", "Inside" }) do
+                local o = pcache[nm]
+                if o then line[#line+1] = ("POUR %s=%d,%d/%dx%d vis=%s"):format(nm, r0(o.AbsolutePosition.X), r0(o.AbsolutePosition.Y), r0(o.AbsoluteSize.X), r0(o.AbsoluteSize.Y), tostring(o.Visible)) end
+            end
+        end
+        if #line > 1 then pushFrame(table.concat(line, " | ")) end
+    end
+end
+connect(RunSvc.RenderStepped, function() local ok, err = pcall(forgeStep); if not ok then warn("[BHH] forge:", err) end end)
+
+-- Auto Mold: pick mold -> press Forge once -> accept the result
 local function moldWanted() return next(S.mold) ~= nil and normset(S.mold) or nil end
 local function isLockedTile(t)
     for _, d in ipairs(t:GetDescendants()) do
@@ -470,142 +648,51 @@ local function isLockedTile(t)
     end
     return false
 end
-local function autoMold(gui)
-    local sel = gui:FindFirstChild("OreSelect")
-    if ready(sel) then
-        local info, picker = sel:FindFirstChild("MoldInfo"), sel:FindFirstChild("MoldPicker")
-        if ready(info) then
-            local ch = info:FindFirstChild("Choose")
-            if ready(ch) then click(centerOf(ch)) return true end
-        elseif ready(picker) then
-            local list = picker:FindFirstChild("List")
-            local want = moldWanted()
-            if list then
-                for _, t in ipairs(list:GetDescendants()) do
-                    if t:IsA("GuiButton") and ready(t) and not isLockedTile(t) and (not want or tileMatches(t, want)) then
-                        click(centerOf(t)) return true
-                    end
-                end
-            end
-        else
-            local fb = sel:FindFirstChild("Forge")
-            local locked = fb and fb:FindFirstChild("Locked")
-            if ready(fb) and not (locked and locked.Visible) then click(centerOf(fb)) return true end
-        end
-    end
+local selSession = { t0 = nil, pressed = false }
+local acceptCool = 0
+local function moldStep()
+    local gui = forgeGui(); if not gui then return end
+    -- result screen: press Accept (never Remove / Recycle)
     local es = gui:FindFirstChild("EndScreen")
     if ready(es) then
-        if clickText(es, { "yes", "keep", "accept", "continue", "confirm", "done", "skip", "claim", "collect", "ok" }, "RecycleYesNo") then return true end
+        local acc = es:FindFirstChild("AcceptButton", true)
+        if acc and ready(acc) and os.clock() - acceptCool > 1.5 then
+            acceptCool = os.clock(); click(centerOf(acc))
+        end
+        return
     end
-    return false
-end
-
-local hammerDone, hammerPrev = setmetatable({}, { __mode = "k" }), setmetatable({}, { __mode = "k" })
-local meltSince, moldCool, finishCool = nil, 0, 0
-local frames = {}
-local function r0(n) return math.floor(n + 0.5) end
-
-task.spawn(function()
-    while Alive do
-        if not (S.fMelt or S.fPour or S.fHammer or S.fMold) then
-            if held then setHold(Vector2.zero, false) end
-            task.wait(0.5)
-        else
-            local gui = forgeGui()
-            local active, hold = false, false
-            if held and os.clock() - holdStart > 20 then setHold(Vector2.zero, false); holdBlock = os.clock() + 3 end
-            if gui then
-                pcall(function()
-                    local mg, pg, hm = gui:FindFirstChild("MeltMinigame"), gui:FindFirstChild("PourMinigame"), gui:FindFirstChild("HammerMinigame")
-                    -- Melt
-                    if S.fMelt and ready(mg) and mg:FindFirstChild("Bar") and mg:FindFirstChild("Heater") then
-                        local bar, top = mg.Bar, mg.Heater:FindFirstChild("Top")
-                        if top and bar:FindFirstChild("Arrow") and bar:FindFirstChild("Area") then
-                            meltSince = meltSince or os.clock()
-                            active = true
-                            if os.clock() >= holdBlock then hold = control("melt", bar, bar.Arrow, bar.Area, centerOf(top)) end
-                            -- if melting drags on, press Finish
-                            local fin = mg:FindFirstChild("Finish")
-                            if os.clock() - meltSince > 10 and os.clock() - finishCool > 3 and ready(fin) then
-                                finishCool = os.clock(); setHold(Vector2.zero, false); click(centerOf(fin))
-                            end
-                            return
-                        end
-                    else meltSince = nil; Ctl.melt = nil end
-                    -- Pour
-                    local f = pg and pg:FindFirstChild("Frame")
-                    if S.fPour and ready(pg) and f and f:FindFirstChild("Area") then
-                        local marker = f:FindFirstChild("Line") or f:FindFirstChild("Arrow")
-                        if marker then
-                            active = true
-                            if os.clock() >= holdBlock then hold = control("pour", f, marker, f.Area, centerOf(pg)) end
-                            return
-                        end
-                    else Ctl.pour = nil end
-                    -- Hammer
-                    if S.fHammer and ready(hm) then
-                        active = true
-                        for _, b in ipairs(hm:GetDescendants()) do
-                            if b:IsA("TextButton") and b.Visible and b.AbsoluteSize.X > 1 and not hammerDone[b] then
-                                local inner
-                                for _, c in ipairs(b:GetChildren()) do if c:IsA("ImageLabel") or c:IsA("Frame") then inner = c break end end
-                                if inner then
-                                    local r = inner.AbsoluteSize.X / b.AbsoluteSize.X
-                                    local prev = hammerPrev[b]
-                                    local rate = prev and (r - prev.r) / math.max(os.clock() - prev.t, 0.001) or 0
-                                    hammerPrev[b] = { r = r, t = os.clock() }
-                                    local lead = r + rate * 0.06
-                                    if math.abs(r - 1) <= 0.05 or (rate < 0 and r > 1 and lead <= 1.02) or (rate > 0 and r < 1 and lead >= 0.98) then
-                                        hammerDone[b] = true
-                                        task.spawn(click, centerOf(b))
-                                    end
-                                end
-                            end
-                        end
-                    end
-                    -- Mold / start / result screens
-                    if S.fMold and os.clock() - moldCool > 1.0 then
-                        if autoMold(gui) then moldCool = os.clock() end
-                    end
-                end)
-                -- keep a short log of minigame state for the dump
-                if (ready(gui:FindFirstChild("MeltMinigame")) or ready(gui:FindFirstChild("PourMinigame")) or ready(gui:FindFirstChild("HammerMinigame"))) then
-                    local line = { ("[%.1f] held=%s"):format(os.clock() % 1000, tostring(held)) }
-                    pcall(function()
-                        local mg = gui:FindFirstChild("MeltMinigame")
-                        if ready(mg) and mg:FindFirstChild("Bar") then
-                            local b = mg.Bar
-                            line[#line+1] = ("MELT arrow=%d,%d area=%d,%d/%dx%d bar=%dx%d"):format(r0(b.Arrow.AbsolutePosition.X), r0(b.Arrow.AbsolutePosition.Y),
-                                r0(b.Area.AbsolutePosition.X), r0(b.Area.AbsolutePosition.Y), r0(b.Area.AbsoluteSize.X), r0(b.Area.AbsoluteSize.Y), r0(b.AbsoluteSize.X), r0(b.AbsoluteSize.Y))
-                        end
-                        local pg = gui:FindFirstChild("PourMinigame")
-                        if ready(pg) then
-                            local t = {}
-                            for _, c in ipairs(pg:GetDescendants()) do
-                                if c:IsA("GuiObject") and (c.Name == "Line" or c.Name == "Area" or c.Name == "Arrow" or c.Name == "Inside") then
-                                    t[#t+1] = ("%s@%d,%d/%dx%d vis=%s"):format(c.Name, r0(c.AbsolutePosition.X), r0(c.AbsolutePosition.Y), r0(c.AbsoluteSize.X), r0(c.AbsoluteSize.Y), tostring(c.Visible))
-                                end
-                            end
-                            line[#line+1] = "POUR " .. table.concat(t, " ")
-                        end
-                        local hm = gui:FindFirstChild("HammerMinigame")
-                        if ready(hm) then
-                            for _, b in ipairs(hm:GetDescendants()) do
-                                if b:IsA("TextButton") and b.Visible and b.AbsoluteSize.X > 1 then
-                                    for _, c in ipairs(b:GetChildren()) do
-                                        if c:IsA("ImageLabel") or c:IsA("Frame") then line[#line+1] = ("HAMMER ratio=%.2f"):format(c.AbsoluteSize.X / b.AbsoluteSize.X) break end
-                                    end
-                                end
-                            end
-                        end
-                    end)
-                    frames[#frames+1] = table.concat(line, " | ")
-                    if #frames > 300 then table.remove(frames, 1) end
+    local sel = gui:FindFirstChild("OreSelect")
+    if not ready(sel) then selSession = { t0 = nil, pressed = false }; seenTree.ore = nil; return end
+    logTreeOnce("ore", sel)
+    selSession.t0 = selSession.t0 or os.clock()
+    local info, picker = sel:FindFirstChild("MoldInfo"), sel:FindFirstChild("MoldPicker")
+    if ready(info) then
+        local ch = info:FindFirstChild("Choose")
+        if ready(ch) then click(centerOf(ch)) end
+    elseif ready(picker) then
+        local list = picker:FindFirstChild("List")
+        local want = moldWanted()
+        if list then
+            for _, t in ipairs(list:GetDescendants()) do
+                if t:IsA("GuiButton") and ready(t) and not isLockedTile(t) then
+                    local ok = not want
+                    if want then for _, s in ipairs(textOf(t)) do if want[s] then ok = true end end if want[norm(t.Name)] then ok = true end end
+                    if ok then click(centerOf(t)) return end
                 end
             end
-            if not hold and held then setHold(Vector2.zero, false) end
-            task.wait(active and 0.03 or 0.2)
         end
+    elseif not selSession.pressed and os.clock() - selSession.t0 > 1.5 then
+        local fb = sel:FindFirstChild("Forge", true)
+        if fb and fb:IsA("GuiButton") and ready(fb) then
+            local locked = fb:FindFirstChild("Locked")
+            if not (locked and locked.Visible) then selSession.pressed = true; click(centerOf(fb)) end
+        end
+    end
+end
+task.spawn(function()
+    while Alive do
+        task.wait(0.4)
+        if S.fMold then pcall(moldStep) end
     end
 end)
 
@@ -625,54 +712,70 @@ local function openForge()
     return false
 end
 
---// ===== Auto Sell (real dialogue flow: prompt -> "Yes." -> sell UI -> Accept -> "Deal.") =====
+--// ===== Auto Sell: prompt -> "Yes." -> MiscSell tiles -> Sell -> "Deal." =====
 local function sellUI() local pg = playerGui(); return pg and pg:FindFirstChild("Sell") and pg.Sell:FindFirstChild("MiscSell") end
-local function dialogueUI() local pg = playerGui(); return pg and pg:FindFirstChild("DialogueUI") end
 local function doSell()
-    if next(S.sellItems) == nil then return "Select items to sell first" end
-    local prox = workspace:FindFirstChild("Proximity")
-    local npc = prox and prox:FindFirstChild("Greedy Cey")
-    local pp = npc and npc:FindFirstChildWhichIsA("ProximityPrompt", true)
-    local part = npc and (npc:IsA("BasePart") and npc or npc:FindFirstChildWhichIsA("BasePart", true))
-    if not pp or not part then return "Greedy Cey not found on this island" end
-    local wasAnchored = anchored
-    if (part.Position - hrp().Position).Magnitude > 12 then
-        local ok = flyTo(function() return part.Position + Vector3.new(0, 3, 6) end, function() return part.Position end, function() return Alive end)
-        if not ok then release() return "Could not reach Greedy Cey" end
-        release()
-    end
-    if fireproximityprompt then pcall(fireproximityprompt, pp) end
-    -- walk the dialogue until the sell UI opens
-    local t0 = os.clock()
-    while not ready(sellUI()) and os.clock() - t0 < 8 do
-        task.wait(0.35)
-        local dlg = dialogueUI()
-        if dlg then clickText(dlg, { "yes" }) end
+    if next(S.sellItems) == nil then return "Select ores to sell first" end
+    local root = hrp(); if not root then return "No character" end
+    if not ready(sellUI()) then
+        local prox = workspace:FindFirstChild("Proximity")
+        local npc = prox and prox:FindFirstChild("Greedy Cey")
+        local pp = npc and npc:FindFirstChildWhichIsA("ProximityPrompt", true)
+        local part = npc and (npc:IsA("BasePart") and npc or npc:FindFirstChildWhichIsA("BasePart", true))
+        if not pp or not part then return "Greedy Cey not found on this island" end
+        if (part.Position - root.Position).Magnitude > 12 then
+            local ok = flyTo(function() return part.Position + Vector3.new(0, 3, 6) end, function() return part.Position end, function() return Alive end)
+            release()
+            if not ok then return "Could not reach Greedy Cey" end
+        end
+        if fireproximityprompt then pcall(fireproximityprompt, pp) end
+        local t0 = os.clock()
+        while not ready(sellUI()) and os.clock() - t0 < 10 do
+            task.wait(0.4)
+            local pg = playerGui()
+            local dlg = pg and pg:FindFirstChild("DialogueUI")
+            if dlg then clickByText(dlg, { "yes" }) end
+        end
     end
     local ms = sellUI()
-    if not ready(ms) then return "Sell window did not open (send me a dump)" end
-    task.wait(0.4)
+    if not ready(ms) then return "Sell window did not open" end
+    task.wait(0.5)
+    local bg = ms:FindFirstChild("Background", true)
+    local tp = bg and bg:FindFirstChild("TemplateParent")
+    if not tp then return "Sell list not found" end
     local want, picked = normset(S.sellItems), 0
-    for _, d in ipairs(ms:GetDescendants()) do
-        if d:IsA("GuiButton") and ready(d) and d.Name ~= "Accept" and d.Name ~= "Close" and d.Name ~= "SelectAll" and d.Name ~= "Clear" then
-            if tileMatches(d, want) then click(centerOf(d)); picked = picked + 1; task.wait(0.06) end
+    for _, tile in ipairs(tp:GetChildren()) do
+        if tile:IsA("GuiObject") then
+            local main = tile:FindFirstChild("Main")
+            local nameLbl = main and main:FindFirstChild("ItemName")
+            local match = want[norm(tile.Name)] or (nameLbl and nameLbl:IsA("TextLabel") and want[norm(nameLbl.Text)])
+            local selBtn = main and main:FindFirstChild("Select")
+            if match and selBtn then
+                -- scroll the tile into view
+                local rel = tile.AbsolutePosition.Y - bg.AbsolutePosition.Y
+                if rel < 0 or rel + tile.AbsoluteSize.Y > bg.AbsoluteSize.Y then
+                    bg.CanvasPosition = Vector2.new(0, math.max(0, bg.CanvasPosition.Y + rel - 10))
+                    RunSvc.Heartbeat:Wait(); RunSvc.Heartbeat:Wait()
+                end
+                if ready(selBtn) then click(centerOf(selBtn)); picked = picked + 1; task.wait(0.08) end
+            end
         end
     end
     if picked == 0 then
-        local close = ms:FindFirstChild("Close", true); if ready(close) then click(centerOf(close)) end
+        local close = ms:FindFirstChild("Close", true)
+        if ready(close) then click(centerOf(close)) end
         return "Nothing to sell"
     end
     local acc = ms:FindFirstChild("Accept", true)
     if ready(acc) then click(centerOf(acc)) end
     local t1 = os.clock()
     while os.clock() - t1 < 6 do
-        task.wait(0.35)
-        local dlg = dialogueUI()
-        if dlg and clickText(dlg, { "deal" }) then break end
-        local yn = ms:FindFirstChild("YesNo", true)
-        if yn and ready(yn) and clickText(yn, { "yes", "confirm", "deal" }) then break end
+        task.wait(0.4)
+        local pg = playerGui()
+        local dlg, yn = pg and pg:FindFirstChild("DialogueUI"), pg and pg:FindFirstChild("YesNoFrame")
+        if (dlg and clickByText(dlg, { "deal" })) or (yn and clickByText(yn, { "yes", "deal", "confirm" })) then break end
     end
-    return "Sold " .. picked .. " item types"
+    return "Sold " .. picked .. " ore types"
 end
 
 local wantSell, notifyFn = false, function() end
@@ -697,28 +800,12 @@ task.spawn(function()
 end)
 
 --// ===== Dump (F7) =====
-local DUMP_GUIS = { Forge = true, Sell = true, DialogueUI = true, YesNoFrame = true, MoldWay = true, Craft = true }
-local function lineOf(d, root)
-    local rel = d:GetFullName():sub(#root:GetFullName() + 2)
-    local s = ("%s [%s] %d,%d %dx%d"):format(rel, d.ClassName, r0(d.AbsolutePosition.X), r0(d.AbsolutePosition.Y), r0(d.AbsoluteSize.X), r0(d.AbsoluteSize.Y))
-    if d:IsA("TextLabel") or d:IsA("TextButton") then s = s .. " text=" .. ("%q"):format(d.Text:sub(1, 60)) end
-    local at = d:GetAttributes()
-    if next(at) then
-        local p = {}
-        for k, v in pairs(at) do p[#p+1] = k .. "=" .. tostring(v) end
-        s = s .. " attrs{" .. table.concat(p, ",") .. "}"
-    end
-    return s
-end
+local DUMP_GUIS = { "Forge", "Sell", "DialogueUI", "YesNoFrame" }
 local function buildDump()
     local out = { ("=== BHH DUMP | place %s | %s ==="):format(game.PlaceId, os.date("%H:%M:%S")) }
     local cam, h = workspace.CurrentCamera, hum()
-    if cam then out[#out+1] = ("camera: %s"):format(tostring(cam.CameraType)) end
+    if cam then out[#out+1] = ("camera: %s viewport=%dx%d inset=%d,%d"):format(tostring(cam.CameraType), r0(cam.ViewportSize.X), r0(cam.ViewportSize.Y), GuiSvc:GetGuiInset().X, GuiSvc:GetGuiInset().Y) end
     if h then out[#out+1] = ("humanoid: state=%s walk=%s"):format(tostring(h:GetState()), tostring(h.WalkSpeed)) end
-    local pg = playerGui()
-    local names = {}
-    if pg then for _, sg in ipairs(pg:GetChildren()) do if sg:IsA("ScreenGui") and sg.Enabled then names[#names+1] = sg.Name end end end
-    out[#out+1] = "enabled ScreenGuis: " .. table.concat(names, ", ")
     local fg = forgeGui()
     if fg then
         out[#out+1] = "--- Forge direct children:"
@@ -726,38 +813,25 @@ local function buildDump()
             if c:IsA("GuiObject") then out[#out+1] = ("  %s visible=%s size=%dx%d"):format(c.Name, tostring(c.Visible), r0(c.AbsoluteSize.X), r0(c.AbsoluteSize.Y)) end
         end
     end
+    local pg = playerGui()
     if pg then
-        for name in pairs(DUMP_GUIS) do
+        for _, name in ipairs(DUMP_GUIS) do
             local sg = pg:FindFirstChild(name)
             if sg and sg:IsA("ScreenGui") then
                 out[#out+1] = "--- " .. name
                 local n = 0
                 for _, d in ipairs(sg:GetDescendants()) do
-                    if d:IsA("GuiObject") and visible(d) and onScreen(d) then
+                    if d:IsA("GuiObject") and visible(d) and onScreen(d) and not d:FindFirstAncestor("TemplateParent") then
                         n = n + 1
-                        if n > 400 then out[#out+1] = "  ...cut"; break end
+                        if n > 250 then out[#out+1] = "  ...cut"; break end
                         out[#out+1] = "  " .. lineOf(d, sg)
                     end
                 end
             end
         end
     end
-    local c = LP.Character
-    if c then
-        local t = {}
-        for _, x in ipairs(c:GetChildren()) do if x:IsA("Tool") then t[#t+1] = x.Name end end
-        out[#out+1] = "equipped tools: " .. table.concat(t, ", ")
-    end
-    local root = hrp()
-    if root then
-        for _, d in ipairs(workspace:GetDescendants()) do
-            if d:IsA("ProximityPrompt") and d.Parent and d.Parent:IsA("BasePart") and (d.Parent.Position - root.Position).Magnitude < 30 then
-                out[#out+1] = ("near prompt: %s (%s)"):format(d:GetFullName(), d.ActionText)
-            end
-        end
-    end
     if #frames > 0 then
-        out[#out+1] = "=== MINIGAME FRAMES (" .. #frames .. ") ==="
+        out[#out+1] = "=== MINIGAME LOG (" .. #frames .. ") ==="
         for _, f in ipairs(frames) do out[#out+1] = f end
     end
     return table.concat(out, "\n")
@@ -875,10 +949,7 @@ TF:CreateToggle({ Name = "Auto Farm Ore", CurrentValue = false, Flag = "bhh_ore"
 multi(TF, "Select Rocks", ROCK_LIST, S.rocks, "bhh_rocks", false)
 TF:CreateToggle({ Name = "Auto Farm Mobs", CurrentValue = false, Flag = "bhh_mobs_on", Callback = function(v) S.farmMob = v end })
 multi(TF, "Select Mobs", mobNames(), S.mobs, "bhh_mobs", false)
-TF:CreateToggle({ Name = "AutoRaid_Mobs", CurrentValue = false, Flag = "bhh_raid", Callback = function(v)
-    S.raid = v
-    local r = hrp(); raidAnchor = r and r.Position or nil
-end })
+TF:CreateToggle({ Name = "AutoRaid_Mobs", CurrentValue = false, Flag = "bhh_raid", Callback = function(v) S.raid = v end })
 TF:CreateToggle({ Name = "Auto Parry", CurrentValue = false, Flag = "bhh_parry", Callback = function(v) S.parry = v end })
 TF:CreateDropdown({ Name = "Position", Options = { "Lay", "Above/Below", "Behind" }, CurrentOption = { "Lay" }, MultipleOptions = false, Flag = "bhh_pos",
     Callback = function(o) S.posMode = (type(o) == "table" and o[1] or o) or "Lay" end })
